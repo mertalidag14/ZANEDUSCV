@@ -1,6 +1,7 @@
 # ZANEDUSCV 🌳⚡
 
 [![testler](https://github.com/mertalidag14/ZANEDUSCV/actions/workflows/testler.yml/badge.svg)](https://github.com/mertalidag14/ZANEDUSCV/actions/workflows/testler.yml)
+[![PyPI](https://img.shields.io/pypi/v/zaneduscv)](https://pypi.org/project/zaneduscv/)
 
 > ⚠️ **ZANEDUSCV bir kütüphane değil, bir makine öğrenmesi algoritması.**
 > İçinde hazır modeller toplayan bir araç değil; CatBoost, XGBoost ya da LightGBM gibi **tek başına çalışan kendi algoritmam**. Sıfırdan, sadece **numpy** ile yazılı (tablo işleri için pandas kullanıyor).
@@ -233,14 +234,22 @@ Bu modeldeki 3.434 bölmenin %64'ü eğik, en sık kullanılan çift de RAM + i�
 
 ## 📦 Kurulum
 
+ZANEDUSCV [PyPI'da](https://pypi.org/project/zaneduscv/) yayında:
+
 ```bash
-git clone https://github.com/mertalidag14/ZANEDUSCV.git
-cd ZANEDUSCV
-pip install -e .              # sadece algoritma
-pip install -e ".[gorsel]"    # eğik bölmeyi çizmek için matplotlib ile
+pip install zaneduscv              # sadece algoritma
+pip install "zaneduscv[gorsel]"    # eğik bölmeyi çizmek için matplotlib ile
 ```
 
 Tek bağımlılık numpy ve pandas. Çizim için matplotlib isteğe bağlı.
+
+Kodu geliştirmek istersen:
+
+```bash
+git clone https://github.com/mertalidag14/ZANEDUSCV.git
+cd ZANEDUSCV
+pip install -e ".[dev,gorsel]"
+```
 
 ## 🗂️ Proje Yapısı
 
@@ -258,7 +267,7 @@ zaneduscv/              # ⭐ ASIL PROJE: ZANEDUSCV algoritması
 benchmarks/             # XGBoost, LightGBM, CatBoost ile karşılaştırma ve sonuçları
 examples/               # örnek kullanım
 tests/                  # pytest testleri
-.github/workflows/      # her push'ta testler, Release açılınca PyPI'a yükleme
+.github/workflows/      # her push'ta testler; Release açılınca ya da elle çalıştırınca PyPI'a yükleme
 zanedus_kutuphanesi/    # 🧰 yan parça: ZANEDUS AutoML kütüphanesi (eski modeller)
 ```
 
@@ -272,7 +281,7 @@ zanedus_kutuphanesi/    # 🧰 yan parça: ZANEDUS AutoML kütüphanesi (eski mo
 - [x] Ağacı yazdırma ve eğik bölmeyi çizme
 - [x] 21 veri setinde XGBoost, LightGBM ve CatBoost ile aynı kurallarla karşılaştırma
 - [x] Her push'ta otomatik testler (GitHub Actions)
-- [ ] PyPI'da yayınlamak (`pip install zaneduscv`)
+- [x] PyPI'da yayında (`pip install zaneduscv`)
 - [ ] Hız: kritik döngüleri derlenmiş koda taşımak
 
 ## 🧪 Testler
