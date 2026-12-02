@@ -1,4 +1,8 @@
-"""Boosting dongusu: agaclari art arda ekleyerek kaybi Newton adimlariyla dusuruyor."""
+"""Boosting dongusu: agaclari art arda ekleyerek kaybi Newton adimlariyla dusuruyor.
+
+Cok sinifli problemde multi_output=True ise her turda tek agac kuruluyor ve yapraklari
+K sinifin hepsi icin deger tutuyor. False ise eskisi gibi her sinif icin ayri agac kuruluyor.
+"""
 
 import numpy as np
 
@@ -94,17 +98,21 @@ class Booster:
                 feats = np.sort(rng.choice(d, max(1, int(round(d * p["colsample"]))), replace=False))
             else:
                 feats = all_feats
+            if K == 1 or p.get("multi_output", True):
+                groups = [slice(None)]                       # tek agac, K cikisli yapraklar
+            else:
+                groups = [slice(k, k + 1) for k in range(K)]  # her sinif icin ayri agac
             round_trees = []
-            for k in range(K):
+            for sl in groups:
                 t = self._tree()
                 if rows is None:
-                    t.fit(B, Z, g[:, k], h[:, k], proc.is_cat_, proc.n_bins_, feats, proc.total_bins_)
+                    t.fit(B, Z, g[:, sl], h[:, sl], proc.is_cat_, proc.n_bins_, feats, proc.total_bins_)
                 else:
-                    t.fit(B[rows], Z[rows], g[rows, k], h[rows, k], proc.is_cat_, proc.n_bins_,
+                    t.fit(B[rows], Z[rows], g[rows][:, sl], h[rows][:, sl], proc.is_cat_, proc.n_bins_,
                           feats, proc.total_bins_)
-                F[:, k] += lr * t.predict(B, Z)
+                F[:, sl] += lr * t.predict(B, Z)
                 if has_val:
-                    Fv[:, k] += lr * t.predict(B_val, Z_val)
+                    Fv[:, sl] += lr * t.predict(B_val, Z_val)
                 round_trees.append(t)
             self.trees_.append(round_trees)
 
@@ -138,6 +146,9 @@ class Booster:
         F = np.tile(self.base_, (len(B), 1))
         lr = self.p["learning_rate"]
         for rt in self.trees_[:n_iter]:
-            for k, t in enumerate(rt):
-                F[:, k] += lr * t.predict(B, Z)
+            if len(rt) == 1:
+                F += lr * rt[0].predict(B, Z)
+            else:
+                for k, t in enumerate(rt):
+                    F[:, k] += lr * t.predict(B, Z)[:, 0]
         return F

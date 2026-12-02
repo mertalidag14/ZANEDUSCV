@@ -28,8 +28,9 @@ class _ZANEDUSCVBase(BaseEstimator):
     def __init__(self, n_estimators=500, learning_rate=0.05, max_depth=5, min_samples_leaf=5,
                  min_child_weight=1e-3, reg_lambda=1.0, gamma=0.0, subsample=0.8, colsample=0.8,
                  max_bins=64, oblique=True, oblique_top=3, linear_leaves=True, linear_lambda=1.0,
-                 min_samples_linear=30, confidence_kappa=10.0, early_stopping_rounds=50,
-                 validation_fraction=0.1, auto_tune=False, random_state=None, verbose=0):
+                 min_samples_linear=30, confidence_kappa=10.0, multi_output=True,
+                 early_stopping_rounds=50, validation_fraction=0.1, auto_tune=False,
+                 random_state=None, verbose=0):
         self.n_estimators = n_estimators
         self.learning_rate = learning_rate
         self.max_depth = max_depth
@@ -46,6 +47,7 @@ class _ZANEDUSCVBase(BaseEstimator):
         self.linear_lambda = linear_lambda
         self.min_samples_linear = min_samples_linear
         self.confidence_kappa = confidence_kappa
+        self.multi_output = multi_output
         self.early_stopping_rounds = early_stopping_rounds
         self.validation_fraction = validation_fraction
         self.auto_tune = auto_tune
@@ -170,6 +172,21 @@ class _ZANEDUSCVBase(BaseEstimator):
         """Kolon adi -> onem (toplam 1) seklinde siralanmis pandas Series."""
         return pd.Series(self.feature_importances_, index=self.feature_names_in_) \
             .sort_values(ascending=False)
+
+    def agaci_yazdir(self, agac=0, sinif=0, derinlik=3):
+        """Bir agaci kurallariyla metin olarak dondurur. Kullanim: print(model.agaci_yazdir())"""
+        from .gorsel import agaci_yazdir
+        return agaci_yazdir(self, agac, sinif, derinlik)
+
+    def egik_bolmeyi_ciz(self, X, y, agac=None, sinif=0, dugum=None, ax=None):
+        """Egik bolmeyi iki kolonun grafiginde cizer (matplotlib lazim)."""
+        from .gorsel import egik_bolmeyi_ciz
+        return egik_bolmeyi_ciz(self, X, y, agac, sinif, dugum, ax)
+
+    def bolme_ozeti(self):
+        """Bolmelerin turlere gore oranlari ve en sik egik kolon ciftleri."""
+        from .gorsel import bolme_ozeti
+        return bolme_ozeti(self)
 
     def save(self, path):
         with open(path, "wb") as f:

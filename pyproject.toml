@@ -1,20 +1,35 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "zaneduscv"
-version = "0.2.0"
-description = "ZANEDUSCV: egik bolmeli ve lineer yaprakli, sifirdan yazilmis bir gradient boosting algoritmasi"
+dynamic = ["version"]
+description = "Eğik bölmeli ve lineer yapraklı, sıfırdan yazılmış bir gradient boosting algoritması"
 readme = "README.md"
-requires-python = ">=3.9"
-dependencies = [
-    "numpy>=1.23",
-    "pandas>=1.5",
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Mert Ali Dağ" }]
+keywords = ["gradient boosting", "oblique trees", "decision trees", "machine learning", "numpy"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
+dependencies = ["numpy>=1.23", "pandas>=1.5"]
 
 [project.optional-dependencies]
-dev = ["pytest>=7"]
+gorsel = ["matplotlib>=3.5"]
+dev = ["pytest>=7", "scikit-learn>=1.3"]
+
+[project.urls]
+Homepage = "https://github.com/mertalidag14/ZANEDUSCV"
+Issues = "https://github.com/mertalidag14/ZANEDUSCV/issues"
+
+[tool.setuptools.dynamic]
+version = { attr = "zaneduscv.__version__" }
 
 [tool.setuptools.packages.find]
 include = ["zaneduscv*"]
